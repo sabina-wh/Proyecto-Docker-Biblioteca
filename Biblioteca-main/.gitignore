@@ -1,0 +1,85 @@
+# ==========================================
+# Entornos Virtuales y Dependencias
+# ==========================================
+venv/
+.venv/
+env/
+ENV/
+lib/
+lib64/
+misitio/venv/
+
+# ==========================================
+# Archivos de Configuración Privados
+# ==========================================
+.env
+.env.local
+misitio/.env
+misitio/.env.example
+
+# ==========================================
+# Distribución y Empaquetado (Python)
+# ==========================================
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ==========================================
+# Archivos Compilados y Caché de Python
+# ==========================================
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+
+# ==========================================
+# Django (Datos Dinámicos y Locales)
+# ==========================================
+db.sqlite3
+db.sqlite3-journal
+media/
+staticfiles/
+misitio/db.sqlite3
+
+# ==========================================
+# Editores de Código y Sistema Operativo
+# ==========================================
+.textarea
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# ==========================================
+# Logs y Reportes de Errores
+# ==========================================
+*.log
+logs/
+log/
+
+# ==========================================
+# Archivos Estáticos y Multimedia
+# ==========================================
+.static/*
+.media/*
+!media/.gitkeep
+misitio/media/*
+!misitio/media/.gitkeep
+staticfiles/
+static_root/
+misitio/staticfiles/
+misitio/static_root/
+

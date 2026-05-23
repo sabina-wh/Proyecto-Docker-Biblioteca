@@ -1,0 +1,59 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:5.7
+    container_name: biblioteca_db
+    restart: always
+    env_file:
+      - ./misitio/.env
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_RANDOM_ROOT_PASSWORD: 'yes'
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks:
+      - biblioteca_net
+
+  web:
+    build:
+      context: ./misitio                     # Contenido
+      dockerfile: ./compose/django/Dockerfile # <-- Ruta Dockerfile
+    container_name: biblioteca_django
+    restart: always
+    env_file:
+      - ./misitio/.env
+    volumes:
+      - ./misitio:/app                       #monta el codigo dentro del contenedor
+      - /app/venv/  
+      - ./misitio/staticfiles:/app/staticfiles
+      - ./misitio/media:/app/media
+    depends_on:
+      - db
+    networks:
+      - biblioteca_net
+
+  nginx:
+    build:
+      context: ./misitio/compose/nginx       # <--Dockerfile de Nginx
+    container_name: biblioteca_nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      # Quitamos el mapeo directo del nginx.conf suelto porque ya se copia dentro de la imagen
+      - ./misitio/staticfiles:/app/staticfiles:ro
+      - ./misitio/media:/app/media:ro
+    depends_on:
+      - web
+    networks:
+      - biblioteca_net
+
+volumes:
+  mysql_data:
+
+networks:
+  biblioteca_net:
+    driver: bridge
